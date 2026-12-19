@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "JetPhotos Top Ad Remover",
+  "short_name": "JetPhotos Ad Remover",
+  "version": "1.1.0",
+  "description": "Remove the large top advertisement banner on JetPhotos. Author: @Lazy Clutch — click the extension icon.",
+  "homepage_url": "https://www.jetphotos.com/photographer/101740",
+  "permissions": ["contextMenus"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "JetPhotos Top Ad Remover · 作者 @Lazy Clutch", "default_popup": "popup.html"},
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.jetphotos.com/*",
+        "*://jetphotos.com/*"
+      ],
+      "css": ["top-ad.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
